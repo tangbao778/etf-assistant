@@ -1,0 +1,27 @@
+symbols:
+  510300: {name: 沪深300ETF, kind: broad}
+  510500: {name: 中证500ETF, kind: broad}
+  159915: {name: 创业板ETF,  kind: broad}
+  518880: {name: 黄金ETF,    kind: gold}
+
+params:
+  ma_fast: 20        # 10-40
+  ma_slow: 60        # 40-120
+  mom_n: 20          # 10-60
+  vol_n: 20
+  vol_confirm: 1.2   # 1.1-1.5
+  vol_fade: 0.8
+  pos_low: 0.25      # 0.15-0.35
+  pos_high: 0.8
+  switch_edge: 0.03  # 黄金强于宽基 3% 才切换（滞后带，防日频抖动）
+
+capital: 2000        # 本金，元
+lot_size: 100
+max_weight: 0.5      # 单笔上限；实际按整手取整后可能只有 41%
+
+# 成本：未知就填 null，推送显示“成本未知，请自查免五”
+commission_rate: null   # 例：0.00025（万 2.5）
+min_commission: null    # 例：5；免五填 0
+
+push:
+  webhook_env: WECOM_WEBHOOK
